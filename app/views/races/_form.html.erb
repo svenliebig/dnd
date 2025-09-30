@@ -17,6 +17,11 @@
   </div>
 
   <div>
+    <%= form.label :speed, style: "display: block" %>
+    <%= form.number_field :speed, in: 0.0..50.0, step: 1.0 %>
+  </div>
+
+  <div>
     <%= form.submit %>
   </div>
 <% end %>
