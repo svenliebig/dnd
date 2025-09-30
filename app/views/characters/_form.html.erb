@@ -18,10 +18,49 @@
 
   <div>
     <%= form.label :race_id, style: "display: block" %>
-    <%= form.select :race_id, options_from_collection_for_select(@races, :id, :name) %>
+    <%= form.select :race_id, 
+      options_from_collection_for_select(@races, :id, :name),
+      { prompt: "Select a race" }
+    %>
   </div>
+
+  <div id="race-details"></div>
 
   <div>
     <%= form.submit %>
   </div>
 <% end %>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const race = document.querySelector("[name='character[race_id]']")
+    const details = document.querySelector("#race-details")
+
+    function loadRaceInfo(id) {
+      if (id) {
+        fetch(`/races/${id}.json`)
+          .then(response => response.json())
+          .then(data => {
+            details.innerHTML = `
+              <dl>
+                <dt>Speed</dt>
+                <dd>${data.speed}</dd>
+              </dl>
+            `
+          })
+          .catch(error => {
+            console.log(error)
+            details.innerHTML = `<p>Error loading race information</p>`
+          })
+      } else {
+        details.innerHTML = ``
+      }
+    }
+
+    race.addEventListener('change', function() {
+      loadRaceInfo(this.value)
+    })
+
+    loadRaceInfo(race.value)
+  });
+</script>
